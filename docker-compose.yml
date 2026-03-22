@@ -1,0 +1,17 @@
+services:
+  claude:
+    image: docker.io/library/node:20
+    container_name: claude-code
+    working_dir: /workspace
+
+    volumes:
+      - .:/workspace
+      - claude-home:/root
+
+    stdin_open: true
+    tty: true
+
+    command: bash -c "npm install -g @anthropic-ai/claude-code && bash"
+
+volumes:
+  claude-home:
